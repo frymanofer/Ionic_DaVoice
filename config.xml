@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="io.davoice.ionic.example" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>DaVoice Ionic</name>
+    <description>Voice to voice on the phone with Ionic: wake word, speech recognition, a local language model and natural voices.</description>
+    <author email="info@davoice.io" href="https://davoice.io">DaVoice.io</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="https://*/*" />
+    <!-- The speech plugin needs iOS 15.1; the language model needs Android 8.0 (API 26). -->
+    <preference name="deployment-target" value="15.1" />
+    <preference name="android-minSdkVersion" value="26" />
+</widget>

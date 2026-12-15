@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/talk"></ion-back-button></ion-buttons>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-list-header><ion-label>Language and voice</ion-label></ion-list-header>
+    <ion-item>
+      <ion-select label="Language" [value]="settings.locale" (ionChange)="restart({ locale: $event.detail.value, voice: '' })">
+        @for (l of languages; track l.locale) { <ion-select-option [value]="l.locale">{{ l.label }}</ion-select-option> }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      @if (voice.voices().length) {
+        <ion-select label="Voice" [value]="settings.voice || 'Rich'" (ionChange)="voice.save({ voice: $event.detail.value })">
+          @for (v of voice.voices(); track v) { <ion-select-option [value]="v">{{ v }}</ion-select-option> }
+        </ion-select>
+      } @else {
+        <ion-label>Tap Start once to download the voices of this language.</ion-label>
+      }
+    </ion-item>
+
+    <ion-list-header><ion-label>Language model (LLM)</ion-label></ion-list-header>
+    <ion-item>
+      <ion-select label="Runs on" [value]="settings.llm" (ionChange)="restart({ llm: $event.detail.value })">
+        <ion-select-option value="local">This phone</ion-select-option>
+        <ion-select-option value="server">My own server</ion-select-option>
+      </ion-select>
+    </ion-item>
+    @if (settings.llm === 'local') {
+      <ion-item>
+        <ion-select label="Model" [value]="settings.localModel" (ionChange)="restart({ localModel: $event.detail.value })">
+          @for (m of models; track m.id) { <ion-select-option [value]="m.id">{{ m.label }}</ion-select-option> }
+        </ion-select>
+      </ion-item>
+    } @else {
+      <ion-item>
+        <ion-input label="Server address" labelPlacement="stacked" type="url" [value]="settings.serverUrl"
+          (ionChange)="restart({ serverUrl: $event.detail.value || '' })"></ion-input>
+      </ion-item>
+    }
+
+    <ion-list-header><ion-label>Conversation</ion-label></ion-list-header>
+    <ion-item>
+      <ion-toggle [checked]="settings.conversation.wakeWord" (ionChange)="conversation({ wakeWord: $event.detail.checked })">
+        Start with “{{ wakeWordLabel }}”
+      </ion-toggle>
+    </ion-item>
+    @if (!isAndroid) {
+      <ion-item>
+        <ion-toggle [checked]="settings.conversation.interrupt" (ionChange)="conversation({ interrupt: $event.detail.checked })">
+          Interrupt by talking
+        </ion-toggle>
+      </ion-item>
+    }
+    @if (settings.conversation.wakeWord && !settings.conversation.interrupt) {
+      <ion-item>
+        <ion-toggle [checked]="settings.conversation.wakeWordMode.stopWord" (ionChange)="stopWord($event.detail.checked)">
+          “{{ wakeWordLabel }}” interrupts the answer
+        </ion-toggle>
+      </ion-item>
+    }
+    <ion-item>
+      <ion-select label="Silence that ends a request" [value]="settings.conversation.freeMode.endOfSpeechMs" (ionChange)="endOfSpeechMs($event.detail.value)">
+        @for (c of endOfSpeech; track c.value) { <ion-select-option [value]="c.value">{{ c.label }}</ion-select-option> }
+      </ion-select>
+    </ion-item>
+    @if (settings.conversation.wakeWord) {
+      <ion-item>
+        <ion-select label="Time to answer its questions" [value]="settings.conversation.wakeWordMode.followUpMs" (ionChange)="followUpMs($event.detail.value)">
+          @for (c of followUp; track c.value) { <ion-select-option [value]="c.value">{{ c.label }}</ion-select-option> }
+        </ion-select>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>

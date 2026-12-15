@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>DaVoice</ion-title>
+    <ion-buttons slot="end"><ion-button routerLink="/settings">Settings</ion-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+@if (state$ | async; as s) {
+  <ion-content class="ion-padding">
+    @for (turn of s.turns; track $index) {
+      <p class="bubble user">{{ turn.user }}</p>
+      <p class="bubble assistant">{{ turn.assistant || '…' }}</p>
+    }
+    @if (s.heard) { <p class="bubble user heard">{{ s.heard }}</p> }
+  </ion-content>
+
+  <ion-footer class="ion-padding ion-text-center">
+    <p>{{ hint(s) }}</p>
+    @if (s.running === 'on') {
+      <ion-button shape="round" (click)="voice.tap()">{{ s.phase === 'busy' ? 'Interrupt' : 'Talk' }}</ion-button>
+    }
+    @if (s.running === 'off') {
+      <ion-button shape="round" (click)="voice.start()">Start</ion-button>
+    } @else {
+      <ion-button shape="round" fill="outline" (click)="voice.stop()">Stop</ion-button>
+    }
+  </ion-footer>
+}

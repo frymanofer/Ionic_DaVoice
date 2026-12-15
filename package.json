@@ -1,0 +1,63 @@
+{
+  "name": "davoice-ionic-example",
+  "version": "1.0.0",
+  "author": "DaVoice.io",
+  "homepage": "https://davoice.io",
+  "scripts": {
+    "build": "node scripts/local-config.mjs && ng build",
+    "android": "npm run build && cordova run android",
+    "ios": "npm run build && cordova run ios"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/platform-browser-dynamic": "22.3.2",
+    "@angular/router": "22.3.2",
+    "@ionic/angular": "^9.0.0",
+    "ionicons": "^8.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
+    "@angular/language-service": "22.3.2",
+    "@ionic/angular-toolkit": "^13.0.0",
+    "@ionic/cli": "^7.2.1",
+    "angular-eslint": "22.8.0",
+    "cordova": "13.0.0",
+    "cordova-android": "15.1.0",
+    "cordova-ios": "8.1.1",
+    "cordova-plugin-ionic-webview": "^5.0.0",
+    "cordova-speech": "^0.1.3",
+    "cordova-voice2voice": "^0.1.3",
+    "cordova-wake-word": "^0.2.6",
+    "eslint": "^10.10.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.61.0"
+  },
+  "description": "Ionic + Cordova example: wake word, speech recognition, on-device or remote LLM, and natural voices (DaVoice).",
+  "cordova": {
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "plugins": {
+      "cordova-plugin-ionic-webview": {},
+      "cordova-wake-word": {
+        "MICROPHONE_USAGE_DESCRIPTION": "The assistant listens for the wake word and your questions."
+      },
+      "cordova-speech": {
+        "MICROPHONE_USAGE_DESCRIPTION": "The assistant listens for the wake word and your questions.",
+        "SPEECH_RECOGNITION_USAGE_DESCRIPTION": "The assistant recognizes what you say."
+      },
+      "cordova-voice2voice": {}
+    }
+  },
+  "license": "MIT"
+}
