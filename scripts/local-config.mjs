@@ -4,5 +4,5 @@ import { copyFileSync, existsSync } from 'node:fs';
 const target = 'src/app/local.config.ts';
 if (!existsSync(target)) {
   copyFileSync('src/app/local.config.example.ts', target);
-  console.log(`Created ${target}: put your DaVoice license key there.`);
+  console.log(`Created ${target}: your license key and server address.`);
 }

@@ -12,23 +12,20 @@ An Ionic (Angular + Cordova) example for Android and iOS: say the wake word, ask
 You need Node.js 22.22.3 or newer, and Android Studio with JDK 17 and Gradle (Android) or Xcode and CocoaPods (iOS). Use a
 real phone: Android 8 or newer (arm64), or iOS 15.1 or newer. The plugins do not run in a browser.
 
-1. Set your own app id in `config.xml` (`<widget id="...">`). Ask info@davoice.io for a license key for that id.
-2. Build:
+```bash
+npm install
+npm run build          # creates src/app/local.config.ts the first time
 
-   ```bash
-   npm install
-   npm run build          # creates src/app/local.config.ts the first time
-   ```
-3. Put the key in `src/app/local.config.ts` (`DAVOICE_LICENSE`). Git ignores this file.
-4. Run it:
+npx cordova platform add android
+npm run android
 
-   ```bash
-   npx cordova platform add android
-   npm run android
+npx cordova platform add ios
+npm run ios
+```
 
-   npx cordova platform add ios
-   npm run ios
-   ```
+A demo license key for this example is included. It works only with this app id (`io.davoice.ionic.example`), until March 15,
+2027. **For your own app:** set your app id in `config.xml` (`<widget id="...">`), ask info@davoice.io for a key for that id, and
+put it in `src/app/local.config.ts` (`DAVOICE_LICENSE`; git ignores this file).
 
 The first start downloads the voices (about 144 MB) and, for the model on the phone, the language model.
 
